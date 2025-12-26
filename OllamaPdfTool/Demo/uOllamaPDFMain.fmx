@@ -1,0 +1,231 @@
+object Form19: TForm19
+  Left = 0
+  Top = 0
+  Caption = 'Form19'
+  ClientHeight = 636
+  ClientWidth = 840
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object Layout1: TLayout
+    Align = Client
+    Size.Width = 840.000000000000000000
+    Size.Height = 636.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    object Layout2: TLayout
+      Align = Top
+      Size.Width = 840.000000000000000000
+      Size.Height = 50.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 7
+      object BtnDirect: TButton
+        Position.X = 38.000000000000000000
+        Position.Y = 10.000000000000000000
+        Size.Width = 201.000000000000000000
+        Size.Height = 32.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Text = 'Extract Direct PDF '
+        TextSettings.Trimming = None
+        OnClick = BtnDirectClick
+      end
+    end
+    object Layout4: TLayout
+      Align = Bottom
+      Position.Y = 448.000000000000000000
+      Size.Width = 840.000000000000000000
+      Size.Height = 188.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 6
+      object Layout5: TLayout
+        Align = Client
+        Size.Width = 624.000000000000000000
+        Size.Height = 171.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 6
+        object MemoPrompt: TMemo
+          Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+          DataDetectorTypes = []
+          StyledSettings = [Family, Style, FontColor]
+          TextSettings.Font.Size = 16.000000000000000000
+          TextSettings.WordWrap = True
+          Align = Client
+          Size.Width = 624.000000000000000000
+          Size.Height = 171.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Viewport.Width = 620.000000000000000000
+          Viewport.Height = 167.000000000000000000
+        end
+      end
+      object Layout6: TLayout
+        Align = Right
+        Position.X = 624.000000000000000000
+        Position.Y = 17.000000000000000000
+        Size.Width = 216.000000000000000000
+        Size.Height = 171.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 5
+        object BtnAskToIA: TButton
+          Position.X = 32.000000000000000000
+          Position.Y = 96.000000000000000000
+          Size.Width = 129.000000000000000000
+          Size.Height = 22.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 0
+          Text = 'Ask to IA'
+          TextSettings.Trimming = None
+          OnClick = BtnAskToIAClick
+        end
+        object ChUseChatTool: TRadioButton
+          GroupName = 'Grp01'
+          HitTest = False
+          Position.X = 32.000000000000000000
+          Position.Y = 13.000000000000000000
+          TabOrder = 4
+          Text = 'Use Chat Tool'
+          OnChange = ChUseChatToolChange
+        end
+        object ChUseFunctionCalling: TRadioButton
+          GroupName = 'Grp01'
+          Position.X = 32.000000000000000000
+          Position.Y = 38.000000000000000000
+          Size.Width = 145.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 3
+          Text = 'Use Function Calling'
+          OnChange = ChUseFunctionCallingChange
+        end
+        object ChAttachPDF: TCheckBox
+          Position.X = 32.000000000000000000
+          Position.Y = 126.000000000000000000
+          TabOrder = 1
+          Text = 'Attach PDF'
+        end
+        object ChUseNative: TRadioButton
+          GroupName = 'Grp01'
+          Position.X = 32.000000000000000000
+          Position.Y = 63.000000000000000000
+          Size.Width = 145.000000000000000000
+          Size.Height = 19.000000000000000000
+          Size.PlatformDefault = False
+          TabOrder = 2
+          Text = 'Use Native Feature'
+          OnChange = ChUseNativeChange
+        end
+      end
+      object LblLog: TLabel
+        Align = Top
+        Size.Width = 840.000000000000000000
+        Size.Height = 17.000000000000000000
+        Size.PlatformDefault = False
+        Text = 'LblLog'
+        TabOrder = 7
+      end
+    end
+    object Layout3: TLayout
+      Align = Client
+      Size.Width = 840.000000000000000000
+      Size.Height = 398.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      object MemoChat: TMemo
+        Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+        DataDetectorTypes = []
+        StyledSettings = [Family, Style, FontColor]
+        TextSettings.Font.Size = 16.000000000000000000
+        TextSettings.WordWrap = True
+        Align = Client
+        Size.Width = 840.000000000000000000
+        Size.Height = 398.000000000000000000
+        Size.PlatformDefault = False
+        TabOrder = 0
+        Viewport.Width = 836.000000000000000000
+        Viewport.Height = 394.000000000000000000
+      end
+    end
+  end
+  object OpenDialog1: TOpenDialog
+    DefaultExt = '*.pdf'
+    Filter = '*.pdf|*.pdf'
+    InitialDir = 'd:\taller\medios'
+    Options = [ofHideReadOnly, ofFileMustExist, ofEnableSizing]
+    Left = 600
+    Top = 256
+  end
+  object AiOllamaChat1: TAiOllamaChat
+    ApiKey = '@OLLAMA_API_KEY'
+    Model = 'gpt-oss:20b'
+    Logprobs = False
+    Max_tokens = 3000
+    N = 1
+    Response_format = tiaChatRfText
+    Seed = 0
+    Asynchronous = False
+    Temperature = 1.000000000000000000
+    Top_p = 1.000000000000000000
+    K = 0
+    Tool_choice = 'auto'
+    Tool_Active = False
+    User = 'user'
+    SystemPrompt.Strings = (
+      'Eres un asistente muy '#250'til y servicial')
+    Prompt_tokens = 0
+    Completion_tokens = 0
+    Total_tokens = 0
+    Thinking_tokens = 0
+    OnReceiveData = AiOllamaChat1ReceiveData
+    Url = 'http://localhost:11434/'
+    ResponseTimeOut = 60000
+    AiFunctions = AiFunctions1
+    PdfTool = AiOllamaPdfTool1
+    Stream_Usage = False
+    NativeInputFiles = []
+    NativeOutputFiles = []
+    ChatMediaSupports = []
+    EnabledFeatures = []
+    OnError = AiOllamaChat1Error
+    ThinkingLevel = tlDefault
+    MediaResolution = mrDefault
+    keep_alive = '1m'
+    Left = 208
+    Top = 136
+  end
+  object AiOllamaPdfTool1: TAiOllamaPdfTool
+    Url = 'http://localhost:11434/'
+    Model = 'deepseek-ocr'
+    Prompt = '<|grounding|>Convert the document to markdown'
+    GhostscriptPath = 'gswin64c.exe'
+    Left = 320
+    Top = 304
+  end
+  object AiFunctions1: TAiFunctions
+    Functions = <
+      item
+        FunctionName = 'PDFToTextConverter'
+        OnAction = AiFunctions1Functions0PDFToTextConverterAction
+        Description.Strings = (
+          'Convierte el PDF en Texto para ser analizado por la IA'
+          'Ejecuta cuando te pidan analizar un pdf')
+        Parameters = <
+          item
+            Name = 'PDFFileName'
+            ParamType = ptString
+            Description.Strings = (
+              'El nombre del PDF si lo hay, es opcional')
+            Required = False
+          end>
+        Default = False
+        Tag = 0
+        ToolType = tt_function
+      end>
+    MCPClients = <>
+    Left = 376
+    Top = 144
+  end
+end
